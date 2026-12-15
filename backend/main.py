@@ -69,6 +69,7 @@ async def disable_frontend_caching(request: Request, call_next) -> Response:
         response.headers["Cache-Control"] = "no-store"
     return response
 
+
 # Monta e disponibiliza os arquivos estáticos do frontend na rota /app.
 app.mount(
     "/app",
