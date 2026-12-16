@@ -5,55 +5,52 @@ from logging.config import fileConfig
 from alembic import context
 from dotenv import load_dotenv
 from sqlalchemy import pool
-from sqlalchemy.engine import Connection
+from sqlalchemy.engine import Connection, make_url
 from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from app.models.task_model import (
-    Task,  # noqa: F401 - required for Alembic autogenerate
+    Task,  # noqa: F401 - necessário para a autogeração do Alembic
 )
 from shared.database import Base
 
+# config de ambiente
 load_dotenv()
 
 database_url = os.getenv("DATABASE_URL")
+
 if not database_url:
     raise ValueError("A variável de ambiente DATABASE_URL não foi definida!")
 
-# this is the Alembic Config object, which provides
-# access to the values within the .ini file in use.
+# config da url do db
+url = make_url(database_url)
+
+if url.drivername == "postgresql":
+    url = url.set(drivername="postgresql+asyncpg")
+
+# remove parâmetros incompatíveis com asyncpg.
+query = dict(url.query)
+query.pop("sslmode", None)
+query.pop("channel_binding", None)
+
+url = url.set(query=query)
+
+# config do alembic
 config = context.config
+config.set_main_option(
+    "sqlalchemy.url",
+    url.render_as_string(hide_password=False).replace("%", "%%"),
+)
 
-config.set_main_option("sqlalchemy.url", database_url)
-
-# Interpret the config file for Python logging.
-# This line sets up loggers basically.
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-# add your model's MetaData object here
-# for 'autogenerate' support
-# from myapp import mymodel
-# target_metadata = mymodel.Base.metadata
+# metadados do modelo para geração automática
 target_metadata = Base.metadata
-
-# other values from the config, defined by the needs of env.py,
-# can be acquired:
-# my_important_option = config.get_main_option("my_important_option")
-# ... etc.
 
 
 def run_migrations_offline() -> None:
-    """Run migrations in 'offline' mode.
+    # executa migrações sem criar uma conexão com o banco de dados.
 
-    This configures the context with just a URL
-    and not an Engine, though an Engine is acceptable
-    here as well.  By skipping the Engine creation
-    we don't even need a DBAPI to be available.
-
-    Calls to context.execute() here emit the given string to the
-    script output.
-
-    """
     url = config.get_main_option("sqlalchemy.url")
     context.configure(
         url=url,
@@ -67,6 +64,7 @@ def run_migrations_offline() -> None:
 
 
 def do_run_migrations(connection: Connection) -> None:
+    # configura e executa migrações usando uma conexão síncrona.
     context.configure(connection=connection, target_metadata=target_metadata)
 
     with context.begin_transaction():
@@ -74,25 +72,28 @@ def do_run_migrations(connection: Connection) -> None:
 
 
 async def run_async_migrations() -> None:
-    """In this scenario we need to create an Engine
-    and associate a connection with the context.
-
-    """
+    # cria um mecanismo assíncrono e executa as migrações.
 
     connectable = async_engine_from_config(
         config.get_section(config.config_ini_section, {}),
         prefix="sqlalchemy.",
         poolclass=pool.NullPool,
+        connect_args={
+            "prepared_statement_cache_size": 0,
+            "server_settings": {
+                "timezone": "America/Sao_Paulo",
+            },
+        },
     )
-
-    async with connectable.connect() as connection:
-        await connection.run_sync(do_run_migrations)
-
-    await connectable.dispose()
+    try:
+        async with connectable.connect() as connection:
+            await connection.run_sync(do_run_migrations)
+    finally:
+        await connectable.dispose()
 
 
 def run_migrations_online() -> None:
-    """Run migrations in 'online' mode."""
+    # executa migrações usando uma conexão de banco de dados assíncrona.
 
     asyncio.run(run_async_migrations())
 
