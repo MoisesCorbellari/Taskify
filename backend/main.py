@@ -29,7 +29,6 @@ async def welcome():
 
 app.include_router(router)
 app.add_exception_handler(NotFound, not_found_exception_handler)
-logfire.instrument_fastapi(app, excluded_urls=r".*/app(?:/.*)?")
 
 
 # Trata erros de validação da requisição
@@ -69,11 +68,17 @@ async def disable_frontend_caching(request: Request, call_next) -> Response:
         response.headers["Cache-Control"] = "no-store"
     return response
 
+
 # Monta e disponibiliza os arquivos estáticos do frontend na rota /app.
 app.mount(
     "/app",
     StaticFiles(directory=Path(__file__).parent / "static", html=True),
     name="frontend",
+)
+
+logfire.instrument_fastapi(
+    app,
+    excluded_urls=r".*/app(?:/.*)?",
 )
 
 if __name__ == "__main__":
