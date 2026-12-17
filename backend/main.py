@@ -12,7 +12,7 @@ from app.api.api_router import router
 from shared.exception import NotFound
 from shared.exceptions_handler import not_found_exception_handler
 
-logfire.configure(token=os.environ["LOGFIRE_TOKEN"])
+logfire.configure(token=os.getenv("LOGFIRE_TOKEN"))
 
 app = FastAPI(
     title="Taskify - API para lista de tarefas",

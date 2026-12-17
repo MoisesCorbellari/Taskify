@@ -7,12 +7,11 @@ from pydantic import BaseModel, ConfigDict, Field
 class TaskResponse(BaseModel):
     id: int
     title: str
-    description: str
+    description: str | None
     created: date
     completed: bool
 
-    class Config:
-        model_config = ConfigDict(from_attributes=True)
+    model_config = ConfigDict(from_attributes=True)
 
 
 class TaskRequest(BaseModel):
