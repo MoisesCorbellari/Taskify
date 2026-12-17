@@ -16,25 +16,27 @@
 
   <div class="container">
 
-    <section class="app">
+    <form class="app" id="taskForm">
       <label class="title" for="taskTitle">Título da tarefa</label>
-      <input class="taskTitle" id="taskTitle" name="taskTitle" placeholder="Título da tarefa *" required>
+      <input class="taskTitle" id="taskTitle" name="taskTitle" maxlength="50" placeholder="Título da tarefa *" required>
 
       <label class="title" for="taskDescription">Descrição da tarefa</label>
-      <textarea class="taskDescription" id="taskDescription" name="taskDescription" placeholder="Descrição da tarefa (opcional)"></textarea>
+      <textarea class="taskDescription" id="taskDescription" name="taskDescription" maxlength="255" placeholder="Descrição da tarefa (opcional)"></textarea>
 
-      <button class="btnAdd" type="submit" id="addTask" onclick="adicionaTarefa()">Adicionar tarefa</button>
-    </section>
+      <button class="btnAdd" type="submit" id="addTask">Adicionar tarefa</button>
+    </form>
+
+    <p id="statusMessage" role="status" aria-live="polite"></p>
 
     <section>
-      <div class="taskgroup" type="submit" id="taskgroup">
-        <div class="tasks" id="registered">Cadastradas</div>
-        <div class="tasks" id="pending">Pendentes</div>
-        <div class="tasks" id="completed">Finalizadas</div>
+      <div class="taskgroup" id="taskgroup" aria-label="Filtrar tarefas">
+        <button class="tasks" id="registered" type="button" data-filter="all" aria-pressed="true">Todas</button>
+        <button class="tasks" id="pending" type="button" data-filter="pending" aria-pressed="false">Pendentes</button>
+        <button class="tasks" id="completed" type="button" data-filter="completed" aria-pressed="false">Finalizadas</button>
       </div>
     </section>
 
-    <section id="tabela">
+    <section id="tabela" aria-live="polite">
     </section>
 
 

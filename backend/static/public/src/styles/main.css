@@ -8,7 +8,7 @@ body {
   font-size: 2.2rem;
   font-weight: 600;
   margin-bottom: 24px;
-  color: #263B59;
+  color: #263b59;
   text-align: center;
 }
 
@@ -36,7 +36,7 @@ body {
 .title {
   font-size: 1.3rem;
   margin: 10px 0 5px;
-  color: #17130A;
+  color: #17130a;
 }
 
 .taskTitle {
@@ -47,7 +47,7 @@ body {
   border: 2px solid transparent; /*borda base*/
   background:
     linear-gradient(#fff, #fff) padding-box,
-    /* fundo branco */ linear-gradient(45deg, #14223A, #A9B8C9) border-box; /*gradiente na borda com DodgerBlue*/
+    /* fundo branco */ linear-gradient(45deg, #14223a, #a9b8c9) border-box; /*gradiente na borda com DodgerBlue*/
   box-sizing: border-box;
   font-size: 1.2rem;
   font-family: inherit;
@@ -63,7 +63,7 @@ body {
   border: 2px solid transparent; /*borda base*/
   background:
     linear-gradient(#fff, #fff) padding-box,
-    /*fundo branco*/ linear-gradient(45deg, #14223A, #A9B8C9) border-box; /*gradiente na  com DodgerBlue*/
+    /*fundo branco*/ linear-gradient(45deg, #14223a, #a9b8c9) border-box; /*gradiente na  com DodgerBlue*/
   box-sizing: border-box;
   resize: vertical;
   min-height: 5rem;
@@ -84,7 +84,7 @@ body {
   box-shadow: 0 0 0 3px rgba(63, 74, 80, 0);
   background:
     linear-gradient(#fff, #fff) padding-box,
-    linear-gradient(45deg, #437CD5, #F0E5D3) border-box;
+    linear-gradient(45deg, #437cd5, #f0e5d3) border-box;
 }
 
 .btnAdd {
@@ -96,7 +96,7 @@ body {
   border: 2px solid transparent; /*borda base*/
   background:
     linear-gradient(#fff, #fff) padding-box,
-    /*fundo branco*/ linear-gradient(45deg, #355B55, #d0d0d0) border-box; /*gradiente na  com DodgerBlue*/
+    /*fundo branco*/ linear-gradient(45deg, #355b55, #d0d0d0) border-box; /*gradiente na  com DodgerBlue*/
   cursor: pointer;
   font-size: 1.3rem;
   font-family: inherit;
@@ -107,7 +107,7 @@ body {
 .btnAdd:focus {
   background:
     linear-gradient(#fff, #fff) padding-box,
-    linear-gradient(45deg, #A9B8C9, #A9B8C9) border-box;
+    linear-gradient(45deg, #a9b8c9, #a9b8c9) border-box;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* sombra mais destacada */
 }
 
@@ -115,6 +115,22 @@ body {
   background: #e9f2ff; /* cor enquanto pressionado */
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); /* sombra mais baixa */
   transform: translateY(2px); /* efeito ao pressionar */
+}
+
+.btnAdd:disabled,
+.task-actions button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+#statusMessage {
+  min-height: 1.5em;
+  margin: 0;
+  color: #355b55;
+}
+
+#statusMessage[data-error="true"] {
+  color: #a32626;
 }
 
 .tasks {
@@ -128,7 +144,7 @@ body {
   border: 1px solid transparent;
   background:
     linear-gradient(#fff, #fff) padding-box,
-    linear-gradient(45deg, #355B55, #355B55) border-box;
+    linear-gradient(45deg, #355b55, #355b55) border-box;
   box-sizing: border-box;
   overflow: auto;
   z-index: auto; /*faz com que o z-index seja o mesmo do background*/
@@ -147,6 +163,11 @@ body {
     0 0 0 3px rgba(63, 74, 80, 0.1),
     0 4px 8px rgba(0, 0, 0, 0.2);
   outline: none; /* remove contorno padrão do navegador */
+}
+
+.tasks[aria-pressed="true"] {
+  color: #fff;
+  background: #355b55;
 }
 
 .taskgroup {
@@ -185,6 +206,49 @@ th {
   background-color: #d0d0d0; /* Cor de fundo para cabeçalhos */
 }
 
+.task-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.task-actions button {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #355b55;
+  border-radius: 0.4rem;
+  background: #fff;
+  color: #21324a;
+  cursor: pointer;
+  font: inherit;
+}
+
+.task-edit-input {
+  width: 100%;
+  min-width: 8rem;
+  box-sizing: border-box;
+  padding: 0.45rem;
+  border: 1px solid #87958f;
+  border-radius: 0.3rem;
+  font: inherit;
+}
+
+.task-edit-description {
+  min-height: 3rem;
+  resize: vertical;
+}
+
 #tabela {
-  width: min(40rem, 90vw);
+  width: min(auto, 90vw);
+  overflow-x: auto;
+}
+
+@media (max-width: 600px) {
+  .taskgroup {
+    gap: 0.25rem;
+  }
+
+  .tasks {
+    margin: 0.25rem;
+    padding: 0.5rem;
+    font-size: 0.95rem;
+  }
 }
