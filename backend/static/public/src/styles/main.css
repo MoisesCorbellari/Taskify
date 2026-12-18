@@ -190,6 +190,7 @@ body {
 
 table {
   width: 100%; /* Ocupa toda a largura disponível */
+  table-layout: fixed; /* Impede que o conteúdo aumente a largura da tabela */
   border-collapse: collapse; /* Remove espaçamento entre as células */
   border-radius: 1rem;
   overflow: hidden;
@@ -206,9 +207,43 @@ th {
   background-color: #d0d0d0; /* Cor de fundo para cabeçalhos */
 }
 
+th:nth-child(1),
+td:nth-child(1) {
+  width: 18%;
+}
+
+th:nth-child(2),
+td:nth-child(2) {
+  width: 32%;
+}
+
+th:nth-child(3),
+td:nth-child(3) {
+  width: 10%;
+}
+
+th:nth-child(4),
+td:nth-child(4) {
+  width: 12%;
+}
+
+th:nth-child(5),
+td:nth-child(5) {
+  width: 28%;
+}
+
+.task-description-cell {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
 .task-actions {
-  display: flex;
-  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.task-actions button:not(:last-child) {
+  margin-right: 0.5rem;
 }
 
 .task-actions button {

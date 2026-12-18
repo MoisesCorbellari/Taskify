@@ -121,6 +121,7 @@ function montaTabela() {
     const editing = tarefaEmEdicao === tarefa.id;
     const titleCell = row.insertCell();
     const descriptionCell = row.insertCell();
+    descriptionCell.className = "task-description-cell";
 
     if (editing) {
       const titleInput = document.createElement("input");
@@ -163,7 +164,7 @@ function montaTabela() {
               tarefas.some(
                 (item) => item.id !== tarefa.id && item.title === title,
               )
-            )
+            ) 
 
             await requisitaApi(`/${tarefa.id}`, {
               method: "PUT",
