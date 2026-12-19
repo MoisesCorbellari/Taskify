@@ -6,7 +6,7 @@ requires-python = ">=3.14"
 dependencies = [
     "alembic>=1.20.0",
     "asyncpg>=0.31.0",
-    "fastapi[standard]>=0.142.2,<0.166.0",
+    "fastapi[standard]>=0.168.3",
     "logfire[fastapi,starlette]>=5.1.1",
     "pydantic>=2.13.5",
     "python-dotenv>=1.2.4",
