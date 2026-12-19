@@ -40,7 +40,7 @@ jobs:
         with:
           project_id: ${{ vars.NEON_PROJECT_ID }}
           branch_name: preview/pr-${{ github.event.number }}
-          database: db_fleetdriver
+          database: taskify_dev
           api_key: ${{ secrets.NEON_API_KEY }}
 
       - name: Install dependencies
