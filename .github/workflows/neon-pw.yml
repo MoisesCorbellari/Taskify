@@ -46,11 +46,11 @@ jobs:
       - name: Install dependencies
         run: uv sync --directory backend
 
-      - name: Run migrations
+      - name: Run database migrations
         working-directory: backend
-        run: uv run alembic upgrade head
         env:
-          DB_URL: ${{ steps.create_neon_branch.outputs.db_url }}
+          DATABASE_URL: ${{ steps.create_neon_branch.outputs.db_url }}
+        run: uv run alembic upgrade head
 
   delete_neon_branch:
     name: Delete Neon Branch
