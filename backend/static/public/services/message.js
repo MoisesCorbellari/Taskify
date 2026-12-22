@@ -124,9 +124,9 @@ function montaTabela() {
     descriptionCell.className = "task-description-cell";
 
     if (editing) {
-      const titleInput = document.createElement("input");
-      titleInput.className = "task-edit-input";
-      titleInput.type = "text";
+      const titleInput = document.createElement("textarea");
+      titleInput.className = "task-edit-input task-edit-title";
+      titleInput.rows = 1;
       titleInput.maxLength = 50;
       titleInput.value = tarefa.title;
       titleInput.setAttribute("aria-label", "Título da tarefa");
@@ -151,7 +151,7 @@ function montaTabela() {
     const actions = row.insertCell();
     actions.className = "task-actions";
     if (editing) {
-      const titleInput = titleCell.querySelector("input");
+      const titleInput = titleCell.querySelector(".task-edit-title");
       const descriptionInput = descriptionCell.querySelector("textarea");
       actions.append(
         criaBotao(
@@ -160,22 +160,21 @@ function montaTabela() {
             const title = titleInput.value.trim();
             const description = descriptionInput.value.trim();
             if (!title) throw new Error("O título da tarefa é obrigatório.");
-            if (
-              tarefas.some(
-                (item) => item.id !== tarefa.id && item.title === title,
-              )
-            ) 
 
-            await requisitaApi(`/${tarefa.id}`, {
+            const tarefaAtualizada = await requisitaApi(`/${tarefa.id}`, {
               method: "PUT",
               body: JSON.stringify({
                 title,
                 description: description || null,
-                completed: false,
+                completed: tarefa.completed,
               }),
             });
+
+            tarefas = tarefas.map((item) =>
+              item.id === tarefaAtualizada.id ? tarefaAtualizada : item,
+            );
             tarefaEmEdicao = null;
-            await carregaTarefas();
+            montaTabela();
           },
           "Tarefa atualizada.",
         ),
