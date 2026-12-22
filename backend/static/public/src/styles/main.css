@@ -266,6 +266,11 @@ td:nth-child(5) {
   font: inherit;
 }
 
+.task-edit-title {
+  min-height: 2.25rem;
+  resize: vertical;
+}
+
 .task-edit-description {
   min-height: 3rem;
   resize: vertical;
