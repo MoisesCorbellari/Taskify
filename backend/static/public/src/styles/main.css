@@ -201,6 +201,7 @@ td {
   border: 1px solid #e5e7eb; /* Borda ao redor das células */
   padding: 8px; /* Espaçamento interno */
   text-align: left; /* Alinhamento do texto */
+  text-overflow: ellipsis;
 }
 
 th {
@@ -210,6 +211,12 @@ th {
 th:nth-child(1),
 td:nth-child(1) {
   width: 18%;
+}
+
+td:nth-child(1) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 th:nth-child(2),
@@ -267,6 +274,7 @@ td:nth-child(5) {
 }
 
 .task-edit-title {
+  min-width: 0;
   min-height: 2.25rem;
   resize: vertical;
 }
