@@ -5,9 +5,7 @@ body {
 }
 
 .name {
-  font-size: 2.2rem;
-  font-weight: 600;
-  margin-bottom: 24px;
+  font-size: 1.8rem;
   color: #263b59;
   text-align: center;
 }
@@ -31,6 +29,11 @@ body {
   box-sizing: border-box;
   overflow: auto;
   z-index: auto;
+  /* caixa ao redor do formulário */
+  border: 1px solid #a9b8c9;
+  border-radius: 1rem;
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgba(20, 34, 58, 0.12);
 }
 
 .title {
@@ -76,12 +79,18 @@ body {
 .taskTitle,
 .taskDescription {
   width: min(40rem, 90vw);
+  /* ajuste para criar um box-shadow */
+  box-shadow: 0 2px 6px rgba(20, 34, 58, 0.12);
+  transition: box-shadow 0.2s ease;
 }
 
 .taskTitle:focus,
 .taskDescription:focus {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(63, 74, 80, 0);
+  /* ajuste para criar um box-shadow */
+  box-shadow:
+    0 0 0 3px rgba(67, 124, 213, 0.18),
+    0 4px 10px rgba(20, 34, 58, 0.18);
   background:
     linear-gradient(#fff, #fff) padding-box,
     linear-gradient(45deg, #437cd5, #f0e5d3) border-box;
@@ -124,7 +133,7 @@ body {
 }
 
 #statusMessage {
-  min-height: 1.5em;
+  /* min-height: 1.5em; */
   margin: 0;
   color: #355b55;
 }
