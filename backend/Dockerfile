@@ -8,8 +8,8 @@ COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 
 # Dependências necessárias para compilação
 RUN apt-get update && \
-    apt-get install -y --no-install-recommends \ 
-    gcc \ 
+    apt-get install -y --no-install-recommends \
+    gcc \
     python3-dev \
     libpq-dev && \
     rm -rf /var/lib/apt/lists/*
@@ -18,9 +18,6 @@ RUN apt-get update && \
 COPY pyproject.toml uv.lock ./
 
 # Instala as dependências de produção
-# --no-dev: ignora pacotes de desenvolvimento
-# --frozen: usa exatamente o uv.lock 
-# --no-install-project: não instala a aplicação como pacote
 RUN uv sync --no-dev --frozen --no-install-project
 
 # Estágio final
