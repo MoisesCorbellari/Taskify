@@ -1,6 +1,10 @@
 # Estágio de compilação (Builder)
 FROM python:3.15-slim-trixie AS builder
 
+# Otimizações recomendadas pela Astral para Docker
+ENV UV_COMPILE_BYTECODE=1 \
+    UV_LINK_MODE=copy
+
 WORKDIR /app
 
 # Instala o uv
@@ -17,8 +21,9 @@ RUN apt-get update && \
 # Copia os arquivos de dependência
 COPY pyproject.toml uv.lock ./
 
-# Instala as dependências de produção
-RUN uv sync --no-dev --frozen --no-install-project
+# Instala as dependências usando cache persistente do BuildKit
+RUN --mount=type=cache,target=/root/.cache/uv \
+    uv sync --no-dev --frozen --no-install-project
 
 # Estágio final
 FROM python:3.15-slim-trixie
