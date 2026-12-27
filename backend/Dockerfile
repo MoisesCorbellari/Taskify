@@ -1,12 +1,16 @@
 # Estágio de compilação (Builder)
 FROM python:3.15-slim-trixie AS builder
 
+# Otimizações do uv para cache do BuildKit e tempo de boot
+ENV UV_COMPILE_BYTECODE=1 \
+    UV_LINK_MODE=copy
+
 WORKDIR /app
 
 # Instala o uv
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 
-# Dependências necessárias para compilação
+# Dependências necessárias apenas para compilação
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
     gcc \
@@ -14,24 +18,22 @@ RUN apt-get update && \
     libpq-dev && \
     rm -rf /var/lib/apt/lists/*
 
-# Copia os arquivos de dependência
-COPY pyproject.toml uv.lock ./
-
-# Instala as dependências de produção
-RUN uv sync --no-dev --frozen --no-install-project
+# Instala as dependências de produção sem precisar copiar lockfiles para a camada
+RUN --mount=type=cache,target=/root/.cache/uv \
+    --mount=type=bind,source=uv.lock,target=uv.lock \
+    --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
+    uv sync --no-dev --frozen --no-install-project
 
 # Estágio final
 FROM python:3.15-slim-trixie
 
-ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1 \
+ENV PYTHONUNBUFFERED=1 \
     PATH="/app/.venv/bin:$PATH"
 
 WORKDIR /app
 
 # Biblioteca necessária em runtime para PostgreSQL
 RUN apt-get update && \
-    apt-get upgrade -y && \
     apt-get install -y --no-install-recommends \
     libpq5 && \
     rm -rf /var/lib/apt/lists/*
