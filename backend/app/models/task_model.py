@@ -1,8 +1,7 @@
-from datetime import date
-
 from sqlalchemy import Boolean, Column, Date, Integer, String, Text
 
 from shared.database import Base
+from shared.timezone import data_atual_sao_paulo as date
 
 
 class Task(Base):
@@ -14,6 +13,6 @@ class Task(Base):
 
     description = Column(Text, nullable=True)
 
-    created = Column(Date, nullable=False, default=date.today)
+    created = Column(Date, nullable=False, default=date)
 
     completed = Column(Boolean, nullable=False, default=False)

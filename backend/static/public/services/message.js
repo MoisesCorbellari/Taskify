@@ -144,9 +144,7 @@ function montaTabela() {
     }
 
     row.insertCell().textContent = tarefa.completed ? "Finalizada" : "Pendente";
-    row.insertCell().textContent = new Date(
-      `${tarefa.created}T00:00:00`,
-    ).toLocaleDateString("pt-BR");
+    row.insertCell().textContent = formataData(tarefa.created);
 
     const actions = row.insertCell();
     actions.className = "task-actions";
@@ -216,6 +214,11 @@ function montaTabela() {
   });
 
   tabela.append(table);
+}
+
+function formataData(data) {
+  const [ano, mes, dia] = data.split("-");
+  return `${dia}/${mes}/${ano}`;
 }
 
 function criaBotao(label, action, successMessage = "") {
