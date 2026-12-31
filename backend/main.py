@@ -1,4 +1,5 @@
 import os
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 import logfire
@@ -9,16 +10,27 @@ from fastapi.staticfiles import StaticFiles
 from uvicorn import run
 
 from app.api.api_router import router
+from shared.database import engine  # teste
 from shared.exception import NotFound
 from shared.exceptions_handler import not_found_exception_handler
 
 logfire.configure(token=os.getenv("LOGFIRE_TOKEN"))
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Código de inicialização (startup) vai aqui, se precisar
+    yield
+    # Código de encerramento (shutdown): fecha o pool do SQLAlchemy
+    await engine.dispose()
+
 
 app = FastAPI(
     title="Taskify - API para lista de tarefas",
     description="""
     API para gerenciamento de tarefas, fornece endpoints para operações CRUD (Create, Read, Update, Delete), além de um endpoint específico para finalizar tarefas.
     """,
+    lifespan=lifespan,
 )
 
 
@@ -80,6 +92,8 @@ logfire.instrument_fastapi(
     app,
     excluded_urls=r".*/app(?:/.*)?",
 )
+
+logfire.instrument_sqlalchemy(engine=engine.sync_engine)
 
 if __name__ == "__main__":
     run("main:app", host="0.0.0.0", port=8000)

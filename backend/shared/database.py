@@ -2,7 +2,11 @@ import os
 
 from dotenv import load_dotenv
 from sqlalchemy.engine import make_url
-from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+from sqlalchemy.ext.asyncio import (  # teste
+    AsyncSession,
+    async_sessionmaker,
+    create_async_engine,
+)
 from sqlalchemy.ext.declarative import declarative_base
 
 load_dotenv()
@@ -20,7 +24,25 @@ query.pop("sslmode", None)
 query.pop("channel_binding", None)
 url = url.set(query=query)
 
-engine = create_async_engine(url, pool_pre_ping=True)
-AsyncSessionLocal = async_sessionmaker(autocommit=False, autoflush=False, bind=engine)
+engine = create_async_engine(
+    url,
+    # Tamanho base de conexões mantidas abertas por worker
+    pool_size=3,
+    # Conexões extras temporárias permitidas em picos de tráfego
+    max_overflow=2,
+    # Tempo máximo (segundos) esperando uma conexão livre antes de dar erro
+    pool_timeout=30,
+    # Recicla conexões a cada 30 min (evita corte silencioso de firewall/cloud)
+    pool_recycle=1800,
+    # Testa se a conexão está viva antes de entregar para a rota (essencial em Docker/Cloud)
+    pool_pre_ping=True,
+)
+AsyncSessionLocal = async_sessionmaker(
+    autocommit=False,
+    autoflush=False,
+    bind=engine,
+    class_=AsyncSession,
+    expire_on_commit=False,
+)
 
 Base = declarative_base()
