@@ -8,7 +8,7 @@ on:
       - synchronize
       - closed
     branches:
-      - testing
+      - main
 
 permissions:
   contents: read
