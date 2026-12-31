@@ -27,9 +27,9 @@ url = url.set(query=query)
 engine = create_async_engine(
     url,
     # Tamanho base de conexões mantidas abertas por worker
-    pool_size=5,
+    pool_size=3,
     # Conexões extras temporárias permitidas em picos de tráfego
-    max_overflow=10,
+    max_overflow=2,
     # Tempo máximo (segundos) esperando uma conexão livre antes de dar erro
     pool_timeout=30,
     # Recicla conexões a cada 30 min (evita corte silencioso de firewall/cloud)
